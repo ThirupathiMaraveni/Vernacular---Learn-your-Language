@@ -374,7 +374,7 @@ export const ClassroomPage: React.FC = () => {
               </Card>
             ) : studentView ? (
               /* Student-Friendly Primary School Reading Interface */
-              <Card className="border-2 border-teal-200 bg-gradient-to-b from-teal-50/50 to-white p-6 sm:p-10 space-y-6">
+              <Card className="border-2 border-teal-200 bg-gradient-to-b from-teal-50/50 to-white dark:from-teal-950/30 dark:to-slate-900 p-6 sm:p-10 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <Badge variant="teal">Student Reading View</Badge>

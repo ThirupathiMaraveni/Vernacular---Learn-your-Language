@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 type AuthMode = "login" | "register" | "forgot" | "reset";
 
@@ -23,7 +24,6 @@ export const AuthPage: React.FC = () => {
   const [fullName, setFullName] = useState("");
   const [schoolName, setSchoolName] = useState("Primary Model School");
   const [preferredLanguage, setPreferredLanguage] = useState("te");
-  const [role, setRole] = useState<"teacher" | "admin">("teacher");
 
   const [resetToken, setResetToken] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -48,7 +48,6 @@ export const AuthPage: React.FC = () => {
           password,
           school_name: schoolName,
           preferred_language: preferredLanguage,
-          role,
         });
         navigate("/dashboard");
       } else if (mode === "forgot") {
@@ -89,17 +88,20 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50/70 via-slate-50 to-teal-50/60 flex flex-col justify-center px-4 py-10">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50/70 via-slate-50 to-teal-50/60 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex flex-col justify-center px-4 py-10">
       <div className="mx-auto w-full max-w-md space-y-5">
         <div className="flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900">
             <ArrowLeft className="h-4 w-4" /> Back to Home
           </Link>
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-teal-500 text-white">
-              <GraduationCap className="h-4 w-4" />
+          <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-teal-500 text-white">
+                <GraduationCap className="h-4 w-4" />
+              </div>
+              <span className="font-display font-bold text-slate-900">Vernacular</span>
             </div>
-            <span className="font-display font-bold text-slate-900">Vernacular</span>
+            <ThemeToggle compact />
           </div>
         </div>
 
@@ -135,24 +137,15 @@ export const AuthPage: React.FC = () => {
                       onChange={(e) => setFullName(e.target.value)}
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1">Role</label>
-                      <Select value={role} onChange={(e) => setRole(e.target.value as "teacher" | "admin")}>
-                        <option value="teacher">Teacher</option>
-                        <option value="admin">School Admin</option>
-                      </Select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-1">Mother Tongue</label>
-                      <Select value={preferredLanguage} onChange={(e) => setPreferredLanguage(e.target.value)}>
-                        {DEFAULT_LANGUAGES.map((l) => (
-                          <option key={l.code} value={l.code}>
-                            {l.name}
-                          </option>
-                        ))}
-                      </Select>
-                    </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Mother Tongue</label>
+                    <Select value={preferredLanguage} onChange={(e) => setPreferredLanguage(e.target.value)}>
+                      {DEFAULT_LANGUAGES.map((l) => (
+                        <option key={l.code} value={l.code}>
+                          {l.name} ({l.native_name})
+                        </option>
+                      ))}
+                    </Select>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">School Name</label>

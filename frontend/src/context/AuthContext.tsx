@@ -12,7 +12,6 @@ interface AuthContextValue {
     password: string;
     school_name: string;
     preferred_language: string;
-    role: "teacher" | "admin";
   }) => Promise<void>;
   logout: () => Promise<void>;
 }
@@ -53,7 +52,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     password: string;
     school_name: string;
     preferred_language: string;
-    role: "teacher" | "admin";
   }) => {
     const res = await apiRequest<{ access_token: string; user: User }>("/api/auth/register", {
       method: "POST",

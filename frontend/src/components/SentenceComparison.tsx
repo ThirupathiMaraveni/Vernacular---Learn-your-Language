@@ -118,7 +118,7 @@ export const SentenceComparison: React.FC<Props> = ({ sentences, canReview = fal
                         <select
                           value={rating}
                           onChange={(e) => setRating(Number(e.target.value))}
-                          className="rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                          className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                         >
                           {[5, 4, 3, 2, 1].map((n) => (
                             <option key={n} value={n}>

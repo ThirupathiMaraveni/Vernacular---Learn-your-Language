@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { QualityBadge } from "@/components/QualityBadge";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { DEFAULT_LANGUAGES } from "@/lib/languages";
 import { apiRequest } from "@/lib/api";
 import type { TranslationRecord } from "@/types";
@@ -89,6 +90,7 @@ export const LandingPage: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <ThemeToggle compact />
             <Link to="/auth">
               <Button variant="ghost" size="sm">Sign In</Button>
             </Link>
@@ -102,7 +104,7 @@ export const LandingPage: React.FC = () => {
       </header>
 
       {/* Hero + Live Preview */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 py-14 sm:py-20">
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <motion.div
@@ -161,7 +163,7 @@ export const LandingPage: React.FC = () => {
               className="lg:col-span-6"
             >
               <Card className="border-indigo-100 shadow-lg">
-                <CardHeader className="border-b border-slate-100 bg-gradient-to-r from-indigo-50/60 to-teal-50/50 rounded-t-2xl">
+                <CardHeader className="border-b border-slate-100 bg-gradient-to-r from-indigo-50/60 to-teal-50/50 dark:from-indigo-950/50 dark:to-teal-950/40 rounded-t-2xl">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <CardTitle className="text-base flex items-center gap-2">
                       <Globe2 className="h-4 w-4 text-indigo-600" />

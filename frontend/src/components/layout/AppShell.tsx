@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -65,8 +66,8 @@ export const AppShell: React.FC<{ title: string; subtitle?: string; children: Re
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-indigo-50 text-indigo-700"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                 }`
               }
             >
@@ -86,6 +87,7 @@ export const AppShell: React.FC<{ title: string; subtitle?: string; children: Re
               <p className="truncate text-xs text-slate-500 mt-0.5">{user.school_name}</p>
             </div>
           )}
+          <ThemeToggle className="w-full" />
           <Button variant="outline" size="sm" className="w-full" onClick={handleLogout}>
             <LogOut className="h-4 w-4" /> Sign Out
           </Button>
@@ -100,14 +102,17 @@ export const AppShell: React.FC<{ title: string; subtitle?: string; children: Re
           </div>
           <span className="font-display font-bold text-slate-900">Vernacular</span>
         </Link>
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="Toggle navigation menu"
-          onClick={() => setMobileOpen((v) => !v)}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </Button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle compact />
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Toggle navigation menu"
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </div>
       </header>
 
       {mobileOpen && (
