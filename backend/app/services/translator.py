@@ -415,10 +415,28 @@ class LibreTranslateProvider(TranslationProvider):
 
 
 class PublicMTTranslationProvider(TranslationProvider):
-    """Keyless live neural MT via public translation endpoints (Google Translate with MyMemory fallback)."""
+    """Keyless live neural MT via public translation endpoints with multi-endpoint fallback."""
 
     name = "google-translate"
     mode = "live"
+    _headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        )
+    }
+
+    @staticmethod
+    def _extract_clients5_text(data: object) -> str:
+        if not isinstance(data, list) or not data:
+            return ""
+        parts: list[str] = []
+        for item in data:
+            if isinstance(item, str):
+                parts.append(item)
+            elif isinstance(item, list) and item and isinstance(item[0], str):
+                parts.append(item[0])
+        return " ".join(p.strip() for p in parts if p and p.strip()).strip()
 
     def translate(self, text: str, source_lang: str, target_lang: str, pedagogical_mode: bool = True) -> TranslationOutput:
         stripped = text.strip()
@@ -439,8 +457,10 @@ class PublicMTTranslationProvider(TranslationProvider):
             )
 
         src = source_lang if source_lang and source_lang != "unknown" else "auto"
-        try:
-            with httpx.Client(timeout=15.0) as client:
+
+        with httpx.Client(timeout=15.0, headers=self._headers) as client:
+            # 1. Primary Google Translate endpoint
+            try:
                 resp = client.get(
                     "https://translate.googleapis.com/translate_a/single",
                     params={
@@ -453,36 +473,61 @@ class PublicMTTranslationProvider(TranslationProvider):
                 )
                 resp.raise_for_status()
                 data = resp.json()
-            chunks = data[0] if isinstance(data, list) and data else []
-            translated = "".join(part[0] for part in chunks if isinstance(part, list) and part and part[0]).strip()
-            if translated:
-                return TranslationOutput(
-                    translated_text=translated,
-                    provider_name="google-translate",
-                    provider_mode="live",
-                    model_confidence=0.84,
-                )
-        except Exception:
-            pass
+                chunks = data[0] if isinstance(data, list) and data else []
+                translated = "".join(
+                    part[0] for part in chunks if isinstance(part, list) and part and part[0]
+                ).strip()
+                if translated:
+                    return TranslationOutput(
+                        translated_text=translated,
+                        provider_name="google-translate",
+                        provider_mode="live",
+                        model_confidence=0.84,
+                    )
+            except Exception:
+                pass
 
-        # Fallback to MyMemory public translation API if primary endpoint fails
-        pair_src = src if src != "auto" else "en"
-        with httpx.Client(timeout=15.0) as client:
+            # 2. Secondary Google Translate Chrome-extension endpoint (works reliably from cloud IPs)
+            try:
+                resp = client.get(
+                    "https://clients5.google.com/translate_a/t",
+                    params={
+                        "client": "dict-chrome-ex",
+                        "sl": src,
+                        "tl": target_lang,
+                        "q": stripped,
+                    },
+                )
+                resp.raise_for_status()
+                translated = self._extract_clients5_text(resp.json())
+                if translated:
+                    return TranslationOutput(
+                        translated_text=translated,
+                        provider_name="google-translate",
+                        provider_mode="live",
+                        model_confidence=0.84,
+                    )
+            except Exception:
+                pass
+
+            # 3. Tertiary MyMemory public API fallback
+            pair_src = src if src != "auto" else "en"
             resp = client.get(
                 "https://api.mymemory.translated.net/get",
                 params={"q": stripped, "langpair": f"{pair_src}|{target_lang}"},
             )
             resp.raise_for_status()
             data = resp.json()
-        translated = (data.get("responseData") or {}).get("translatedText", "").strip()
-        if not translated:
-            raise ValueError("Public translation provider returned an empty translation.")
-        return TranslationOutput(
-            translated_text=translated,
-            provider_name="mymemory-mt",
-            provider_mode="live",
-            model_confidence=0.78,
-        )
+            status_code = data.get("responseStatus", 200)
+            translated = (data.get("responseData") or {}).get("translatedText", "").strip()
+            if status_code != 200 or not translated or "MYMEMORY WARNING" in translated.upper():
+                raise ValueError("Public translation providers are unavailable or rate-limited.")
+            return TranslationOutput(
+                translated_text=translated,
+                provider_name="mymemory-mt",
+                provider_mode="live",
+                model_confidence=0.78,
+            )
 
 
 def resolve_translation_provider(

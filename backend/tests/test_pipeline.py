@@ -114,3 +114,43 @@ def test_quality_assessor_accepts_spanish_and_japanese_outputs():
     )
     assert ja_res.target_script_valid is True
     assert ja_res.status_badge == "GREEN"
+
+
+def test_public_mt_provider_falls_back_to_clients5_and_validates_mymemory(monkeypatch):
+    from app.services import translator
+
+    class FakeResponse:
+        def __init__(self, payload, status_code=200):
+            self._payload = payload
+            self.status_code = status_code
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise RuntimeError(f"HTTP {self.status_code}")
+
+        def json(self):
+            return self._payload
+
+    class FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def get(self, url, params=None):
+            if "translate.googleapis.com" in url:
+                return FakeResponse({}, status_code=429)
+            if "clients5.google.com" in url:
+                return FakeResponse([["mariposa", "en"]])
+            raise AssertionError(f"Unexpected URL: {url}")
+
+    monkeypatch.setattr(translator.httpx, "Client", FakeClient)
+    provider = translator.PublicMTTranslationProvider()
+    out = provider.translate("butterfly", source_lang="auto", target_lang="es")
+    assert out.provider_mode == "live"
+    assert out.provider_name == "google-translate"
+    assert out.translated_text == "mariposa"

@@ -12,7 +12,7 @@ from dataclasses import dataclass
 import httpx
 
 from app.core.config import get_settings
-from app.core.languages import get_language_spec
+from app.core.languages import SUPPORTED_LANGUAGES
 
 
 @dataclass(frozen=True)
@@ -66,7 +66,6 @@ def get_speech_capabilities() -> dict:
         "browser_tts_supported": True,
         "tts_locales": {
             code: spec.speech_locale
-            for code in ("en", "te", "hi", "pa", "ta", "kn", "ml", "bn", "mr")
-            if (spec := get_language_spec(code))
+            for code, spec in SUPPORTED_LANGUAGES.items()
         },
     }

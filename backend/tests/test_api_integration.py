@@ -11,10 +11,14 @@ def _auth_headers(client, email="teacher@vernacular.edu", password="Teacher@123"
 def test_health_and_supported_languages(test_client):
     h = test_client.get("/health")
     assert h.status_code == 200
-    langs = test_client.get("/api/translations/languages")
+    langs = test_client.get(
+        "/api/translations/languages",
+        headers={"Origin": "https://vernacular-one.vercel.app"},
+    )
     assert langs.status_code == 200
+    assert langs.headers.get("access-control-allow-origin") == "https://vernacular-one.vercel.app"
     codes = {item["code"] for item in langs.json()["languages"]}
-    assert {"en", "te", "hi", "pa", "ta", "kn", "ml", "bn", "mr"}.issubset(codes)
+    assert {"en", "es", "fr", "te", "hi", "pa", "ta", "kn", "ml", "bn", "mr"}.issubset(codes)
 
 
 def test_registration_login_forgot_and_reset_password_flow(test_client):
