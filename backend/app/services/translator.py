@@ -511,22 +511,45 @@ class PublicMTTranslationProvider(TranslationProvider):
                 pass
 
             # 3. Tertiary MyMemory public API fallback
-            pair_src = src if src != "auto" else "en"
-            resp = client.get(
-                "https://api.mymemory.translated.net/get",
-                params={"q": stripped, "langpair": f"{pair_src}|{target_lang}"},
+            try:
+                pair_src = src if src != "auto" else "en"
+                resp = client.get(
+                    "https://api.mymemory.translated.net/get",
+                    params={
+                        "q": stripped,
+                        "langpair": f"{pair_src}|{target_lang}",
+                        "de": "vernacular.assistant@gmail.com",
+                    },
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                status_code = data.get("responseStatus", 200)
+                translated = (data.get("responseData") or {}).get("translatedText", "").strip()
+                if status_code == 200 and translated and "MYMEMORY WARNING" not in translated.upper():
+                    return TranslationOutput(
+                        translated_text=translated,
+                        provider_name="mymemory-mt",
+                        provider_mode="live",
+                        model_confidence=0.78,
+                    )
+            except Exception:
+                pass
+
+            # 4. Vercel serverless MT relay fallback (avoids shared Render egress IP rate limits)
+            resp = client.post(
+                "https://vernacular-one.vercel.app/api/mt",
+                json={"q": stripped, "sl": src, "tl": target_lang},
             )
             resp.raise_for_status()
             data = resp.json()
-            status_code = data.get("responseStatus", 200)
-            translated = (data.get("responseData") or {}).get("translatedText", "").strip()
-            if status_code != 200 or not translated or "MYMEMORY WARNING" in translated.upper():
+            translated = str(data.get("translatedText", "")).strip()
+            if not translated:
                 raise ValueError("Public translation providers are unavailable or rate-limited.")
             return TranslationOutput(
                 translated_text=translated,
-                provider_name="mymemory-mt",
+                provider_name=str(data.get("provider") or "google-translate"),
                 provider_mode="live",
-                model_confidence=0.78,
+                model_confidence=0.84,
             )
 
 
