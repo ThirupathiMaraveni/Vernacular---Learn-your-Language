@@ -88,18 +88,18 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50/70 via-slate-50 to-teal-50/60 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex flex-col justify-center px-4 py-10">
+    <div className="min-h-screen bg-[#FAF8F4] dark:bg-[#121413] flex flex-col justify-center px-4 py-10">
       <div className="mx-auto w-full max-w-md space-y-5">
         <div className="flex items-center justify-between">
-          <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900">
+          <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100">
             <ArrowLeft className="h-4 w-4" /> Back to Home
           </Link>
           <div className="flex items-center gap-2.5">
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-teal-500 text-white">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F6E58] text-white">
                 <GraduationCap className="h-4 w-4" />
               </div>
-              <span className="font-display font-bold text-slate-900">Vernacular</span>
+              <span className="font-serif font-bold text-stone-900 dark:text-stone-100">Vernacular</span>
             </div>
             <ThemeToggle compact />
           </div>

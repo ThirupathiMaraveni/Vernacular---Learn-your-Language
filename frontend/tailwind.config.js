@@ -6,7 +6,8 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', '"Inter"', "system-ui", "sans-serif"],
-        display: ['"Outfit"', '"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        display: ['"Fraunces"', '"Outfit"', "Georgia", "serif"],
+        serif: ['"Fraunces"', "Georgia", "serif"],
       },
       colors: {
         border: "hsl(var(--border))",

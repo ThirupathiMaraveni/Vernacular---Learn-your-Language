@@ -4,41 +4,41 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --primary: 245 75% 58%;
+    --background: 40 33% 97%;
+    --foreground: 24 10% 12%;
+    --card: 40 50% 99%;
+    --card-foreground: 24 10% 12%;
+    --primary: 163 56% 28%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 175 68% 36%;
+    --secondary: 24 68% 50%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 214 32% 94%;
-    --muted-foreground: 215 20% 42%;
-    --accent: 221 83% 53%;
+    --muted: 38 22% 92%;
+    --muted-foreground: 25 8% 42%;
+    --accent: 163 56% 28%;
     --accent-foreground: 0 0% 100%;
-    --border: 214 32% 89%;
-    --input: 214 32% 86%;
-    --ring: 245 75% 58%;
-    --radius: 0.85rem;
+    --border: 36 20% 87%;
+    --input: 36 18% 82%;
+    --ring: 163 56% 28%;
+    --radius: 0.75rem;
   }
 
   .dark {
     color-scheme: dark;
-    --background: 222 47% 7%;
-    --foreground: 210 40% 96%;
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 96%;
-    --primary: 245 80% 66%;
+    --background: 150 6% 8%;
+    --foreground: 40 20% 94%;
+    --card: 150 6% 11%;
+    --card-foreground: 40 20% 94%;
+    --primary: 162 52% 42%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 175 65% 42%;
+    --secondary: 24 70% 56%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 68%;
-    --accent: 221 83% 60%;
+    --muted: 150 6% 16%;
+    --muted-foreground: 35 10% 65%;
+    --accent: 162 52% 42%;
     --accent-foreground: 0 0% 100%;
-    --border: 217 33% 20%;
-    --input: 217 33% 24%;
-    --ring: 245 80% 66%;
+    --border: 150 6% 20%;
+    --input: 150 6% 24%;
+    --ring: 162 52% 42%;
   }
 
   * {
@@ -53,45 +53,51 @@
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  h1, h2, h3, h4 {
-    font-family: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  h1, h2 {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  h3, h4 {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   }
 
   :focus-visible {
-    outline: 3px solid hsl(var(--ring));
+    outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
   }
 }
 
-/* Global dark-mode surface & typography mappings so every page & card adapts cleanly */
+/* Warm light & dark surface mappings */
 html.dark .bg-white {
-  background-color: rgb(15 23 42) !important;
+  background-color: #191c1a !important;
 }
 html.dark .bg-white\/90 {
-  background-color: rgb(15 23 42 / 0.9) !important;
+  background-color: rgb(25 28 26 / 0.92) !important;
 }
+html.dark .bg-\[\#FAF8F4\],
+html.dark .bg-\[\#FFFDF9\],
 html.dark .bg-slate-50 {
-  background-color: rgb(2 6 23) !important;
+  background-color: #121413 !important;
 }
 html.dark .bg-slate-50\/70 {
-  background-color: rgb(30 41 59 / 0.55) !important;
+  background-color: rgb(32 36 33 / 0.72) !important;
 }
 html.dark .bg-slate-100 {
-  background-color: rgb(30 41 59) !important;
+  background-color: #232825 !important;
 }
 html.dark .bg-indigo-50,
 html.dark .bg-indigo-50\/60,
 html.dark .bg-indigo-50\/70 {
-  background-color: rgb(49 46 129 / 0.35) !important;
+  background-color: rgb(20 68 54 / 0.28) !important;
 }
 html.dark .bg-indigo-100 {
-  background-color: rgb(49 46 129 / 0.5) !important;
+  background-color: rgb(20 68 54 / 0.45) !important;
 }
 html.dark .bg-violet-50 {
-  background-color: rgb(76 29 149 / 0.35) !important;
+  background-color: rgb(68 52 28 / 0.32) !important;
 }
 html.dark .bg-teal-50 {
-  background-color: rgb(19 78 74 / 0.35) !important;
+  background-color: rgb(19 78 74 / 0.32) !important;
 }
 html.dark .bg-emerald-50 {
   background-color: rgb(6 78 59 / 0.35) !important;
@@ -99,64 +105,67 @@ html.dark .bg-emerald-50 {
 html.dark .bg-amber-50,
 html.dark .bg-amber-50\/40,
 html.dark .bg-amber-50\/90 {
-  background-color: rgb(120 53 15 / 0.32) !important;
+  background-color: rgb(120 53 15 / 0.3) !important;
 }
 html.dark .bg-rose-50,
 html.dark .bg-rose-50\/40,
 html.dark .bg-rose-50\/90 {
-  background-color: rgb(136 19 55 / 0.32) !important;
+  background-color: rgb(136 19 55 / 0.3) !important;
 }
 html.dark .bg-blue-50,
 html.dark .bg-blue-50\/90 {
-  background-color: rgb(30 58 138 / 0.35) !important;
+  background-color: rgb(30 58 138 / 0.32) !important;
 }
 
-html.dark .text-slate-900 {
-  color: rgb(241 245 249) !important;
+html.dark .text-slate-900,
+html.dark .text-stone-900 {
+  color: #f3efe6 !important;
 }
-html.dark .text-slate-800 {
-  color: rgb(226 232 240) !important;
+html.dark .text-slate-800,
+html.dark .text-stone-800 {
+  color: #e4dfd3 !important;
 }
-html.dark .text-slate-700 {
-  color: rgb(203 213 225) !important;
+html.dark .text-slate-700,
+html.dark .text-stone-700 {
+  color: #cbc4b6 !important;
 }
-html.dark .text-slate-600 {
-  color: rgb(148 163 184) !important;
+html.dark .text-slate-600,
+html.dark .text-stone-600 {
+  color: #a39e93 !important;
 }
-html.dark .text-slate-500 {
-  color: rgb(148 163 184) !important;
+html.dark .text-slate-500,
+html.dark .text-stone-500 {
+  color: #969185 !important;
 }
 html.dark .text-indigo-900 {
-  color: rgb(199 210 254) !important;
+  color: #a7f3d0 !important;
 }
-html.dark .text-indigo-700 {
-  color: rgb(165 180 252) !important;
-}
+html.dark .text-indigo-700,
 html.dark .text-indigo-600 {
-  color: rgb(129 140 248) !important;
+  color: #5eead4 !important;
 }
 html.dark .text-teal-700,
 html.dark .text-teal-800 {
-  color: rgb(94 234 212) !important;
+  color: #5eead4 !important;
 }
 html.dark .text-emerald-800,
 html.dark .text-emerald-950 {
-  color: rgb(110 231 183) !important;
+  color: #6ee7b7 !important;
 }
 html.dark .text-amber-800,
 html.dark .text-amber-950 {
-  color: rgb(252 211 77) !important;
+  color: #fcd34d !important;
 }
 html.dark .text-rose-800,
 html.dark .text-rose-950 {
-  color: rgb(253 164 175) !important;
+  color: #fda4af !important;
 }
 html.dark .text-blue-700,
 html.dark .text-blue-900 {
-  color: rgb(147 197 253) !important;
+  color: #93c5fd !important;
 }
 html.dark .text-violet-700 {
-  color: rgb(196 181 253) !important;
+  color: #fcd34d !important;
 }
 
 html.dark .border-slate-100,
@@ -164,12 +173,13 @@ html.dark .border-slate-200,
 html.dark .border-slate-200\/70,
 html.dark .border-slate-200\/80,
 html.dark .border-slate-200\/90,
-html.dark .border-slate-300 {
-  border-color: rgb(51 65 85 / 0.85) !important;
+html.dark .border-slate-300,
+html.dark .border-stone-200 {
+  border-color: rgb(60 66 62 / 0.85) !important;
 }
 html.dark .border-indigo-100,
 html.dark .border-indigo-200 {
-  border-color: rgb(67 56 202 / 0.55) !important;
+  border-color: rgb(31 110 88 / 0.55) !important;
 }
 html.dark .border-teal-200 {
   border-color: rgb(15 118 110 / 0.6) !important;
@@ -187,16 +197,16 @@ html.dark .border-blue-200 {
   border-color: rgb(29 78 216 / 0.6) !important;
 }
 html.dark .border-violet-200 {
-  border-color: rgb(109 40 217 / 0.6) !important;
+  border-color: rgb(180 83 9 / 0.55) !important;
 }
 
 html.dark .hover\:bg-slate-50:hover,
 html.dark .hover\:bg-slate-100:hover {
-  background-color: rgb(30 41 59) !important;
+  background-color: #242926 !important;
 }
 html.dark .hover\:bg-slate-200:hover {
-  background-color: rgb(51 65 85) !important;
+  background-color: #2f3531 !important;
 }
 html.dark .hover\:text-slate-900:hover {
-  color: rgb(248 250 252) !important;
+  color: #faf8f4 !important;
 }

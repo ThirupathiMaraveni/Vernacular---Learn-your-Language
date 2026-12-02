@@ -43,17 +43,17 @@ export const AppShell: React.FC<{ title: string; subtitle?: string; children: Re
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#FAF8F4] text-stone-900 dark:bg-[#121413] dark:text-stone-100 flex flex-col lg:flex-row">
       {/* Sidebar Desktop */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-slate-200 bg-white">
-        <div className="flex h-16 items-center gap-2.5 px-5 border-b border-slate-200">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#E5DFD3] bg-[#FFFDF9] dark:border-stone-800 dark:bg-[#191C1A]">
+        <div className="flex h-16 items-center gap-2.5 px-5 border-b border-[#E5DFD3] dark:border-stone-800">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-teal-500 text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1F6E58] text-white shadow-sm">
               <GraduationCap className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-display text-base font-bold leading-none text-slate-900">Vernacular</p>
-              <p className="text-[11px] font-medium text-slate-500">Learn in Your Language</p>
+              <p className="font-serif text-base font-bold leading-none text-stone-900 dark:text-stone-100">Vernacular</p>
+              <p className="text-[11px] font-medium text-stone-500">Classroom Assistant</p>
             </div>
           </Link>
         </div>
@@ -66,8 +66,8 @@ export const AppShell: React.FC<{ title: string; subtitle?: string; children: Re
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                    ? "bg-[#E9F3EF] text-[#185846] dark:bg-emerald-950/60 dark:text-emerald-300"
+                    : "text-stone-600 hover:bg-[#F3EFE6] hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
                 }`
               }
             >
@@ -95,12 +95,12 @@ export const AppShell: React.FC<{ title: string; subtitle?: string; children: Re
       </aside>
 
       {/* Mobile Top Header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E5DFD3] bg-[#FFFDF9] dark:border-stone-800 dark:bg-[#191C1A] px-4 py-3 lg:hidden">
         <Link to="/dashboard" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-teal-500 text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F6E58] text-white">
             <GraduationCap className="h-4 w-4" />
           </div>
-          <span className="font-display font-bold text-slate-900">Vernacular</span>
+          <span className="font-serif font-bold text-stone-900 dark:text-stone-100">Vernacular</span>
         </Link>
         <div className="flex items-center gap-2">
           <ThemeToggle compact />

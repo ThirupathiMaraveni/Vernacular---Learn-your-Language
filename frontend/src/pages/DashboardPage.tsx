@@ -139,7 +139,7 @@ export const DashboardPage: React.FC = () => {
                             {lang.avg_quality_pct !== null ? `${lang.avg_quality_pct}% avg quality` : "N/A"}
                           </span>
                         </div>
-                        <Progress value={pct} barClassName="bg-gradient-to-r from-indigo-600 to-teal-500" />
+                        <Progress value={pct} barClassName="bg-[#1F6E58] dark:bg-emerald-500" />
                       </div>
                     );
                   })

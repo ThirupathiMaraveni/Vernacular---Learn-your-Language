@@ -8,12 +8,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   default:
-    "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-700 hover:to-violet-700 active:scale-[0.99]",
-  secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700",
-  outline: "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
-  ghost: "bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800",
+    "bg-[#1F6E58] text-white shadow-sm hover:bg-[#195A48] active:scale-[0.99] dark:bg-emerald-600 dark:hover:bg-emerald-500",
+  secondary:
+    "bg-[#EFECE4] text-stone-900 hover:bg-[#E5E0D5] dark:bg-stone-800 dark:text-stone-100 dark:hover:bg-stone-700",
+  outline:
+    "border border-[#D8D1C5] bg-[#FFFDF9] text-stone-800 hover:bg-[#F5F1E8] dark:border-stone-700 dark:bg-[#191C1A] dark:text-stone-100 dark:hover:bg-stone-800",
+  ghost:
+    "bg-transparent text-stone-700 hover:bg-[#F2EFE8] dark:text-stone-300 dark:hover:bg-stone-800",
   destructive: "bg-rose-600 text-white hover:bg-rose-700",
-  teal: "bg-teal-600 text-white hover:bg-teal-700 shadow-sm",
+  teal: "bg-[#C2592B] text-white hover:bg-[#A94B22] shadow-sm",
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
