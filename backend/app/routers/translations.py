@@ -140,25 +140,7 @@ def get_supported_languages():
     }
 
 
-@router.post("/preview", response_model=TranslationResponse)
-def preview_translation(payload: TranslationRequest):
-    """Public landing-page live preview (ephemeral, non-persisted)."""
-    if len(payload.text) > 600:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Landing preview is limited to 600 characters. Sign in to translate full lessons.",
-        )
-    try:
-        result = run_translation_pipeline(
-            text=payload.text,
-            target_language=payload.target_language,
-            source_language=payload.source_language,
-            preferred_provider=payload.provider,
-            pedagogical_mode=payload.pedagogical_mode,
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
-
+def _pipeline_result_to_response(result, input_type: str) -> TranslationResponse:
     q = result.quality
     return TranslationResponse(
         id=None,
@@ -172,7 +154,7 @@ def preview_translation(payload: TranslationRequest):
         provider_mode=result.provider_mode,
         demo_notice=result.demo_notice,
         pipeline_version=result.pipeline_version,
-        input_type=payload.input_type,
+        input_type=input_type,
         quality=QualityAssessmentOut(
             assessment_available=q.assessment_available,
             unavailable_reason=q.unavailable_reason,
@@ -210,6 +192,28 @@ def preview_translation(payload: TranslationRequest):
     )
 
 
+@router.post("/preview", response_model=TranslationResponse)
+def preview_translation(payload: TranslationRequest):
+    """Public landing-page live preview (ephemeral, non-persisted)."""
+    if len(payload.text) > 600:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Landing preview is limited to 600 characters. Sign in to translate full lessons.",
+        )
+    try:
+        result = run_translation_pipeline(
+            text=payload.text,
+            target_language=payload.target_language,
+            source_language=payload.source_language,
+            preferred_provider=payload.provider,
+            pedagogical_mode=payload.pedagogical_mode,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+    return _pipeline_result_to_response(result, payload.input_type)
+
+
 @router.post("", response_model=TranslationResponse, status_code=status.HTTP_201_CREATED)
 def create_translation(
     payload: TranslationRequest,
@@ -233,7 +237,7 @@ def create_translation(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
     if not payload.save_record:
-        return preview_translation(payload)
+        return _pipeline_result_to_response(result, payload.input_type)
 
     record = persist_pipeline_result(
         db=db,

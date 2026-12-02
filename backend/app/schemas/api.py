@@ -26,7 +26,6 @@ class UserRegisterRequest(BaseModel):
     password: str = Field(min_length=8, max_length=128)
     school_name: str = Field(default="Primary School", max_length=160)
     preferred_language: str = Field(default="en", max_length=16)
-    role: Literal["teacher", "admin"] = "teacher"
 
     @field_validator("email")
     @classmethod

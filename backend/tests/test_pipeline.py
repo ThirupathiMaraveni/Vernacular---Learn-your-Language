@@ -154,3 +154,14 @@ def test_public_mt_provider_falls_back_to_clients5_and_validates_mymemory(monkey
     assert out.provider_mode == "live"
     assert out.provider_name == "google-translate"
     assert out.translated_text == "mariposa"
+
+
+def test_rate_limit_extract_client_ip_prefers_forwarded_headers():
+    from app.core.rate_limit import _extract_client_ip
+
+    scope = {
+        "headers": [(b"x-forwarded-for", b"203.0.113.42, 10.0.0.1")],
+        "client": ("127.0.0.1", 50000),
+    }
+    assert _extract_client_ip(scope) == "203.0.113.42"
+    assert _extract_client_ip({"headers": [], "client": ("198.51.100.7", 1234)}) == "198.51.100.7"

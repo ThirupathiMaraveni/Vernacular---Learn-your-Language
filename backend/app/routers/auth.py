@@ -53,7 +53,7 @@ def register_user(payload: UserRegisterRequest, db: Session = Depends(get_db)):
         email=payload.email,
         full_name=payload.full_name.strip(),
         password_hash=hash_password(payload.password),
-        role=payload.role,
+        role="teacher",
         school_name=payload.school_name.strip() or "Primary School",
         preferred_language=payload.preferred_language,
     )

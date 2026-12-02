@@ -30,9 +30,11 @@ def test_registration_login_forgot_and_reset_password_flow(test_client):
             "password": "StrongPassword!1",
             "school_name": "Sunrise Primary",
             "preferred_language": "hi",
+            "role": "admin",
         },
     )
     assert reg.status_code == 201
+    assert reg.json()["user"]["role"] == "teacher"
     token = reg.json()["access_token"]
 
     me = test_client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})

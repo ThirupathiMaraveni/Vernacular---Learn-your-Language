@@ -9,6 +9,22 @@ from threading import Lock
 from fastapi.responses import JSONResponse
 
 
+def _extract_client_ip(scope: dict) -> str:
+    """Resolve client IP behind reverse proxies (Render/Cloudflare/Vercel) before falling back to socket peer."""
+    for raw_name, raw_value in scope.get("headers") or ():
+        name = raw_name.lower()
+        if name == b"x-forwarded-for":
+            forwarded = raw_value.decode("latin-1").split(",")[0].strip()
+            if forwarded:
+                return forwarded
+        elif name == b"x-real-ip":
+            real_ip = raw_value.decode("latin-1").strip()
+            if real_ip:
+                return real_ip
+    client = scope.get("client")
+    return client[0] if client else "unknown"
+
+
 class RateLimitMiddleware:
     """Per-client sliding-window rate limiter implemented as pure ASGI middleware."""
 
@@ -18,6 +34,12 @@ class RateLimitMiddleware:
         self.window_seconds = window_seconds
         self._buckets: dict[str, deque[float]] = defaultdict(deque)
         self._lock = Lock()
+        self._calls_since_prune = 0
+
+    def _prune_stale_buckets(self, cutoff: float) -> None:
+        stale = [key for key, q in self._buckets.items() if not q or q[-1] < cutoff]
+        for key in stale:
+            del self._buckets[key]
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -25,16 +47,21 @@ class RateLimitMiddleware:
             return
 
         path = scope.get("path", "")
-        if path in ("/health", "/docs", "/openapi.json"):
+        method = scope.get("method", "GET")
+        if method == "OPTIONS" or path in ("/health", "/docs", "/openapi.json"):
             await self.app(scope, receive, send)
             return
 
-        client = scope.get("client")
-        client_host = client[0] if client else "unknown"
+        client_host = _extract_client_ip(scope)
         now = time.monotonic()
         cutoff = now - self.window_seconds
 
         with self._lock:
+            self._calls_since_prune += 1
+            if self._calls_since_prune >= 250:
+                self._prune_stale_buckets(cutoff)
+                self._calls_since_prune = 0
+
             bucket = self._buckets[client_host]
             while bucket and bucket[0] < cutoff:
                 bucket.popleft()
