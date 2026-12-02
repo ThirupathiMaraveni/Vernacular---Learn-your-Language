@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vernacular-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="52%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+    <linearGradient id="vernacular-v" x1="22" y1="22" x2="42" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338ca" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+  </defs>
+
+  <!-- Brand rounded badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#vernacular-bg)" />
+
+  <!-- Subtle top sheen -->
+  <rect x="3" y="3" width="58" height="58" rx="15" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" />
+
+  <!-- Speech bubble / classroom dialogue card -->
+  <path
+    d="M14 23C14 17.477 18.477 13 24 13H40C45.523 13 50 17.477 50 23V35C50 40.523 45.523 45 40 45H27.5L17.5 52.5V44.4C15.32 42.65 14 39.98 14 35V23Z"
+    fill="#ffffff"
+  />
+
+  <!-- Open-book / Vernacular "V" monogram -->
+  <path
+    d="M23.5 22.5L32 36.5L40.5 22.5"
+    stroke="url(#vernacular-v)"
+    stroke-width="5.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Translation spark in top-right -->
+  <path
+    d="M50 8L51.7 12.3L56 14L51.7 15.7L50 20L48.3 15.7L44 14L48.3 12.3L50 8Z"
+    fill="#fde047"
+  />
+</svg>
